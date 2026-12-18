@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5132">
+<title>TTK Global Connect Call Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+body{min-height:100dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+header.bar{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header .title{font-size:20px;line-height:1.1}
+header .me{font-weight:600;text-align:end;font-size:15px}
+header .me b{color:var(--gold);font-size:20px;display:block}
+main{flex:1;padding:18px 16px 24px;max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.center{text-align:center;margin:auto 0}
+.opts.play{grid-template-columns:1fr 1fr;gap:10px}
+.opts.play .opt{min-height:96px;font-size:20px;justify-content:center;text-align:center;flex-direction:column;gap:6px}
+.res{border-radius:24px;padding:28px 20px;color:#fff;text-align:center}
+.res.good{background:var(--green)}.res.bad{background:var(--red)}.res.wait{background:var(--pine)}
+.names{display:grid;gap:8px}
+.names button{background:#fff;border:2px solid var(--line);text-align:start;font-size:20px;min-height:56px}
+.cardsecret{background:var(--gold);color:#2a1d00;border-radius:24px;padding:22px;text-align:center}
+.cardsecret.imp{background:var(--red);color:#fff}
+.cardsecret svg{width:min(220px,60vw);height:auto;display:block;margin:0 auto}
+form{display:grid;gap:12px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="title">TTK Global Connect <span>Call Games</span></div><div class="me" id="me"></div></header>
+<main id="app"><p class="muted">Loading…</p></main>
+<script src="vendor/supabase.js"></script>
+<script type="module" src="js/play.js"></script>
+</body>
+</html>

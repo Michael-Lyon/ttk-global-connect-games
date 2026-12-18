@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host · TTK Global Connect Call Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+body{min-height:100vh;display:flex;flex-direction:column}
+header.bar{padding:14px 0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px;width:100%}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header .title{font-size:clamp(22px,2.6vw,32px)}
+.code{background:var(--pine2);border-radius:14px;padding:6px 14px;font-weight:600}
+.code b{color:var(--gold);font-size:1.25em;letter-spacing:.04em}
+main{flex:1;padding:24px 0 32px}
+.lobby{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px}
+.joinbox{background:var(--pine);color:#fff;border-radius:24px;padding:24px;text-align:center}
+.joinbox .url{font-size:clamp(20px,2.4vw,30px);font-weight:600;word-break:break-all}
+.joinbox .bigcode{font-size:clamp(56px,8vw,96px);font-weight:700;color:var(--gold);line-height:1;letter-spacing:.06em;margin:6px 0}
+.qr{background:#fff;border-radius:16px;display:inline-block;padding:8px;margin-top:12px}
+.qr svg{display:block;width:180px;height:180px}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.players .chip button{min-height:28px;padding:0 8px;background:transparent;color:var(--mute);font-size:14px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.games button{text-align:start;background:#fff;border:2px solid var(--line);padding:14px 16px;border-radius:16px;font-weight:500}
+.games button b{display:block;font-size:20px}
+.games button[aria-pressed=true]{border-color:var(--red);background:#fff4f4}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.pills button{min-height:44px;background:#fff;border:2px solid var(--line)}
+.pills button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+label.k{display:block;font-weight:600;margin-top:4px}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.qwrap.wide{grid-template-columns:1fr}
+.qtext{font-size:clamp(30px,4vw,52px);font-weight:600;line-height:1.1;text-align:center}
+.meta{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:10px}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;height:120px;margin:14px 0}
+.counts div{border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;color:#fff;font-weight:700;padding-top:4px;min-height:28px}
+.side{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;max-width:900px;margin:20px auto}
+.podium div{border-radius:20px 20px 0 0;color:#fff;text-align:center;padding:16px 8px;font-weight:700}
+.podium .p1{background:var(--gold);color:#2a1d00;height:260px}.podium .p2{background:var(--blue);height:200px}.podium .p3{background:var(--red);height:160px}
+.podium span{display:block;font-size:clamp(20px,2.6vw,30px);line-height:1.1}
+.clues{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}
+.clues div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.clues div b{display:block;font-size:22px}
+.clues div.imp{background:#ffe4e6;border-color:var(--red)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:20px}
+.status{font-size:14px}
+@media(max-width:900px){.lobby,.qwrap,.side{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><div class="title" id="title">TTK Global Connect <span>Call Games</span></div><div class="row"><span class="status" id="status">Connecting…</span><span class="code" id="codebox"></span></div></div></header>
+<main><div class="wrap" id="app"><p class="muted">Loading…</p></div></main>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>
